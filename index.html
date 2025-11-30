@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>BRSKO – İstanbul Yapay Zekâ Adası</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="BRSKO – İstanbul açıklarında konumlanan, modüler yüzen platformlar, akıllı marina, drone koridorları, yapay zekâ veri merkezleri ve akıllı tersane & bakım-onarım hizmetlerinden oluşan yüzen yapay zekâ adası konsepti.">
+  <style>
+    :root {
+      --bg: #020514;
+      --bg-soft: #070c23;
+      --accent: #19c4ff;
+      --accent2: #ffc76a;
+      --text: #f5f7ff;
+      --muted: #a6b1d8;
+      --border: rgba(255,255,255,0.12);
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow-soft: 0 24px 60px rgba(0,0,0,0.65);
+      --max-width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #141a3a 0, #02020a 40%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.6), transparent);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff, var(--accent));
+      box-shadow: 0 0 14px rgba(25,196,255,0.9);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 1px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #02030a;
+      font-weight: 600;
+      box-shadow: 0 16px 44px rgba(25,196,255,0.45);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 22px 60px rgba(25,196,255,0.6);
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+      background: rgba(3,5,20,0.9);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    main {
+      padding: 34px 18px 30px;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(0,1.1fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 38px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(104,179,255,0.7);
+      background: rgba(13,88,164,0.35);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-label-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff, var(--accent));
+      box-shadow: 0 0 16px rgba(25,196,255,0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 38px);
+      font-weight: 750;
+      line-height: 1.14;
+      margin-bottom: 10px;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(120deg, #fefefe, #ffd789, #4ce5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent2);
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      background: radial-gradient(circle at top, #264268, #02030a);
+      isolation: isolate;
+    }
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-track {
+      display: flex;
+      transition: transform 0.5s ease-out;
+    }
+
+    .slide {
+      min-width: 100%;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .slider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.4);
+    }
+
+    .slider-dot.active {
+      width: 20px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .hero-caption {
+      position: absolute;
+      inset-inline: 14px;
+      bottom: 40px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left,
+              rgba(4,212,255,0.35),
+              rgba(1,3,18,0.96));
+      border: 1px solid rgba(136,213,255,0.7);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hero-caption strong {
+      color: var(--text);
+    }
+
+    .pill-row {
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 2px 7px;
+      background: rgba(1,3,18,0.9);
+    }
+
+    /* SOCIAL BAR */
+    .social-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.15s ease-out;
+    }
+
+    .icon-circle:hover {
+      background: rgba(25,196,255,0.15);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 23px;
+      font-weight: 650;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      padding: 14px 13px 12px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top, rgba(71,106,187,0.35), var(--bg-soft));
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .tag-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 3px 8px;
+      border: 1px solid rgba(145,178,255,0.6);
+      background: rgba(1,3,18,0.9);
+      color: var(--muted);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      border-radius: var(--radius);
+      padding: 14px 14px 12px;
+      background: radial-gradient(circle at top, rgba(32,155,215,0.25), var(--bg-soft));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .panel h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .panel li {
+      margin-bottom: 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(1,3,18,0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+    }
+
+    .indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent2);
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      padding: 16px 14px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, rgba(255,181,71,0.16), var(--bg-soft));
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-card h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .contact-item {
+      margin-bottom: 4px;
+    }
+
+    .contact-item span {
+      font-weight: 600;
+    }
+
+    .contact-note {
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 14px 18px 18px;
+      background: #01040b;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* FLOATING WHATSAPP & CHAT */
+    .floating-buttons {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 50;
+    }
+
+    .fab {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      border: 2px solid #e9fff2;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .fab.call {
+      background: #1a8cff;
+      border-color: #d8ecff;
+    }
+
+    .fab.chat-toggle {
+      background: #111827;
+      border-color: #3b82f6;
+      font-size: 18px;
+    }
+
+    .fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    }
+
+    /* CHAT WIDGET */
+    .chat-widget {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      width: 300px;
+      max-height: 420px;
+      background: #020617;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      border: 1px solid rgba(148,163,184,0.45);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 60;
+    }
+
+    .chat-header {
+      padding: 8px 10px;
+      background: linear-gradient(135deg, #22c55e, #0f766e);
+      color: #e5fdf4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #bbf7d0, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #064e3b;
+    }
+
+    .chat-status {
+      font-size: 11px;
+      color: #d1fae5;
+    }
+
+    .chat-close {
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .chat-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #e5e7eb;
+      background: radial-gradient(circle at top, #020617, #020617);
+      height: 260px;
+      overflow-y: auto;
+    }
+
+    .msg-row {
+      display: flex;
+    }
+
+    .msg-row.me {
+      justify-content: flex-end;
+    }
+
+    .msg-bubble {
+      max-width: 80%;
+      padding: 6px 9px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .msg-them {
+      background: #0f172a;
+      border-bottom-left-radius: 3px;
+    }
+
+    .msg-me {
+      background: #22c55e;
+      color: #022c22;
+      border-bottom-right-radius: 3px;
+    }
+
+    .chat-footer {
+      padding: 8px;
+      border-top: 1px solid rgba(148,163,184,0.45);
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chat-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      padding: 6px 9px;
+      font-size: 12px;
+      background: #020617;
+      color: #e5e7eb;
+      outline: none;
+    }
+
+    .chat-send-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      background: #22c55e;
+      color: #022c22;
+      font-weight: 600;
+    }
+
+    .chat-wa-hint {
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    .chat-wa-hint a {
+      color: #22c55e;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .split,
+      .contact-card {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        padding-inline: 12px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 28px;
+      }
+      .grid-3 {
+        grid-template-columns: minmax(0,1fr);
+      }
+      main {
+        padding-inline: 14px;
+      }
+      .chat-widget {
+        width: 92vw;
+        right: 4vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <!-- Logoya tıklayınca Instagram -->
+    <div class="logo" onclick="window.open('https://instagram.com/barriss__','_blank')">
+      <div class="logo-mark"></div>
+      <span>BRSKO AI ISLAND</span>
+    </div>
+    <div class="nav-links">
+      <a href="#vizyon">Vizyon</a>
+      <a href="#problem">Problem & Çözüm</a>
+      <a href="#teknoloji">Teknoloji</a>
+      <a href="#tersane">Tersane & Bakım</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#pazar">Pazar</a>
+      <a href="#iletisim">İletişim</a>
+      <button class="btn btn-primary" onclick="window.location.href='tel:+905437373586'">
+        Ara: +90 543 737 35 86
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero" id="ana">
+      <div>
+        <div class="hero-label">
+          <div class="hero-label-dot"></div>
+          <span>İstanbul Yapay Zekâ Adası Konsepti</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-gradient">BRSKO – İstanbul Yapay Zekâ Adası</span><br>
+          Deniz üstünde akıllı marina, drone koridorları, yapay zekâ şehri ve akıllı tersane.
+        </h1>
+        <p class="hero-subtitle">
+          BRSKO; İstanbul ve Adalar bölgesi açıklarında konumlanacak, modüler yüzen platformlar,
+          akıllı marina alanları, drone uçuş rotaları, yapay zekâ veri merkezleri ve yazılım destekli
+          uzaktan kontrollü gemi/vapur bakım–onarım alanlarından oluşan yeni nesil bir yüzen şehir konseptidir.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary"
+                  onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'})">
+            Yatırımcı Sunumu Talep Et
+          </button>
+          <button class="btn btn-ghost"
+                  onclick="document.getElementById('vizyon').scrollIntoView({behavior:'smooth'})">
+            Vizyonu İncele
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span><span class="dot"></span> Aşama: Konsept / Pre-seed</span>
+          <span><span class="dot"></span> İlk hedef: İstanbul & Marmara</span>
+        </div>
+
+        <!-- Sosyal medya & WhatsApp -->
+        <div class="social-bar">
+          <span>Sosyal & İletişim:</span>
+          <div class="social-links">
+            <!-- Instagram logo (SVG) -->
+            <div class="icon-circle" title="Instagram: @barriss__"
+                 onclick="window.open('https://instagram.com/barriss__','_blank')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10
+                         c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2
+                         c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7
+                         c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3h10zm-5
+                         3c-2.757 0-5 2.243-5 5s2.243 5 5 5 5-2.243 5-5
+                         -2.243-5-5-5zm0 2c1.654 0 3 1.346 3 3s-1.346 3-3
+                         3-3-1.346-3-3 1.346-3 3-3zm4.5-.75a1.25 1.25 0 1 1 0 
+                         2.5 1.25 1.25 0 0 1 0-2.5z"/>
+              </svg>
+            </div>
+            <!-- WhatsApp -->
+            <div class="icon-circle" title="WhatsApp ile yaz"
+                 onclick="window.open('https://wa.me/905437373586?text=Merhaba%20BRSKO%20Yapay%20Zeka%20Adas%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum.','_blank')">
+              <span style="font-size:16px;">🟢</span>
+            </div>
+            <!-- Telefon -->
+            <div class="icon-circle" title="Telefon ile ara"
+                 onclick="window.location.href='tel:+905437373586'">
+              <span style="font-size:16px;">📞</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="slider">
+          <div class="slide-track" id="slideTrack">
+            <div class="slide">
+              <img src="images/brsko-istanbul-hero.jpg"
+                   alt="İstanbul açıklarında yüzen yapay zekâ adası ve marina konsepti">
+            </div>
+            <div class="slide">
+              <img src="images/brsko-istanbul-hero.jpg"
+                   alt="Drone koridorları, akıllı marina ve yapay zekâ şehri">
+            </div>
+            <div class="slide">
+              <img src="images/brsko-istanbul-hero.jpg"
+                   alt="İstanbul ve Adalar bölgesinde deniz üstü yapay zekâ adası">
+            </div>
+          </div>
+          <div class="hero-caption">
+            <strong>İstanbul Boğazı ve Adalar üzerinde yüzen bir yapay zekâ ve tersane ekosistemi.</strong><br>
+            Akıllı marina alanları, su üzerindeki yürüyüş yolları, drone iniş–kalkış platformları,
+            ışıklı gece silüeti, yazılım destekli uzaktan gemi bakım–onarım bölgesi ve denizle bütünleşen
+            yüzen şehir deneyimi.
+            <div class="pill-row">
+              <span class="pill">Akıllı Marina</span>
+              <span class="pill">Drone Koridorları</span>
+              <span class="pill">Yapay Zekâ & Tersane</span>
+            </div>
+          </div>
+          <div class="slider-dots">
+            <div class="slider-dot active" id="dot1"></div>
+            <div class="slider-dot" id="dot2"></div>
+            <div class="slider-dot" id="dot3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VİZYON -->
+    <section id="vizyon">
+      <div class="section-header">
+        <div class="section-kicker">Vizyon</div>
+        <h2 class="section-title">Denizle birleşen, programlanabilir bir yapay zekâ şehri.</h2>
+        <p class="section-sub">
+          BRSKO; yüzen veri merkezleri, akıllı marina alanları, turizm ve etkinlik adaları, otonom
+          drone koridorları, sensörlerle donatılmış su üstü altyapıları ve akıllı tersane & bakım-onarım
+          bölgesini tek bir “yapay zekâ adası” çatısında toplar. İstanbul; bu vizyonun ilk pilot bölgesidir.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Modüler Yüzen Platformlar</h3>
+          <p>
+            Veri merkezi, sensör, enerji ve yaşam alanlarını taşıyan modüler yüzen bloklar;
+            ihtiyaç oldukça eklenip çıkarılabilen esnek bir şehir modeli sunar.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Yüzen şehir</span>
+            <span class="tag">Enerji verimli</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Akıllı Marina & Su Üstü Yaşam</h3>
+          <p>
+            Tekneler için akıllı bağlama alanları, ışıklı yürüyüş yolları, sosyal etkinlik adaları ve
+            turizm odaklı yüzen platformlar ile deniz üstü yaşam deneyimi.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Marina yönetimi</span>
+            <span class="tag">Turizm & etkinlik</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Yapay Zekâ Merkezleri</h3>
+          <p>
+            Yüzen veri merkezleri ve yapay zekâ kümeleri; şehir dışına taşınan ama şehre yakın, güçlü
+            bir hesaplama altyapısı sağlar.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Edge & bulut AI</span>
+            <span class="tag">Offshore veri merkezi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM & ÇÖZÜM -->
+    <section id="problem">
+      <div class="section-header">
+        <div class="section-kicker">Problem & Çözüm</div>
+        <h2 class="section-title">Şehirler dolu, deniz alanları boş. BRSKO bu alanı akıllandırıyor.</h2>
+        <p class="section-sub">
+          İstanbul gibi büyük şehirler veri, enerji ve alan problemi yaşarken; çevresindeki deniz
+          alanları çoğu zaman pasif durumda. BRSKO, bu alanları akıllı, planlı ve yapay zekâ destekli
+          bir yüzen şehir ve tersane ekosistemi haline getirir.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>Çözdüğümüz Problemler</h3>
+          <ul>
+            <li>Şehir içi veri merkezleri için alan ve çevresel kısıtlar.</li>
+            <li>Otonom drone lojistiği için güvenli ve tanımlı koridor eksikliği.</li>
+            <li>Kıyı ve Adalar bölgesinde sürekli deniz & iklim verisi ihtiyacı.</li>
+            <li>Deniz alanlarının turizm, etkinlik ve teknoloji açısından verimsiz kullanımı.</li>
+            <li>Gemi ve vapur filolarında bakım–onarım süreçlerinin yavaş ve dağınık olması.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge"><span class="indicator"></span> İstanbul odaklı çözüm</span>
+            <span class="badge">Deniz üstü altyapı</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>BRSKO Çözümü</h3>
+          <ul>
+            <li>Deniz üzerinde kurulu yüzen veri merkezleri ve AI kümeleri.</li>
+            <li>Drone koridorları ile ada–sahil–marina arasında otonom lojistik.</li>
+            <li>Akıllı marina, etkinlik adaları ve turizm modülleri.</li>
+            <li>Yazılım destekli akıllı tersane & uzaktan bakım-onarım merkezi.</li>
+            <li>Şehirle entegre, API tabanlı veri ve hizmet sunumu.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge"><span class="indicator"></span> Yüzen yapay zekâ ekosistemi</span>
+            <span class="badge">Şehir–deniz entegrasyonu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEKNOLOJİ -->
+    <section id="teknoloji">
+      <div class="section-header">
+        <div class="section-kicker">Teknoloji</div>
+        <h2 class="section-title">Veri merkezleri, drone sürüleri, sensör ağları ve akıllı tersane.</h2>
+        <p class="section-sub">
+          BRSKO; yapay zekâ, drone sistemleri, denizcilik teknolojileri, IoT, dijital ikiz ve bulut
+          altyapısını bir araya getirerek gerçek zamanlı, uzaktan yönetilebilen bir şehir katmanı oluşturur.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Yüzen Veri Merkezleri</h3>
+          <p>
+            Enerji verimli, soğutma avantajlı yüzen veri merkezleri; AI modelleri ve yoğun işlem yüklerini
+            şehir dışına taşır ama şehre yakın tutar.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Edge & bulut AI</span>
+            <span class="tag">Offshore veri merkezi</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Dijital İkiz & Simülasyon</h3>
+          <p>
+            Ada, marina, drone rotaları, tersane alanı ve enerji sistemlerinin sanal kopyası ile senaryolar
+            önceden test edilir, riskler azaltılır.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Simülasyon</span>
+            <span class="tag">Güvenli test ortamı</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>API Tabanlı Entegrasyon</h3>
+          <p>
+            Belediyeler, liman işletmeleri ve teknoloji şirketleri; BRSKO altyapısına API üzerinden
+            bağlanarak veri ve hizmet alışverişi yapabilir.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Açık API</span>
+            <span class="tag">Akıllı şehir entegrasyonu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teknoloji içinde ekstra vurgu: Akıllı Tersane -->
+      <div class="panel" style="margin-top:16px;">
+        <h3>Akıllı Tersane & Uzaktan Bakım Sistemi (Teknoloji Bileşeni)</h3>
+        <p>
+          BRSKO'nun tersane alanı; yazılım ve sensör destekli, uzaktan izlenebilen ve AI ile analiz edilen
+          bir bakım-onarım altyapısı üzerine kuruludur. Gemi, vapur, yolcu motoru ve deniz araçları için:
+        </p>
+        <ul>
+          <li>Uzaktan arıza tespiti ve durum analizi (motor, gövde, yakıt, titreşim verileri).</li>
+          <li>Drone ile dış gövde taraması, termal kameralar ile sıcaklık analizi.</li>
+          <li>Mini ROV ile su altı gövde incelemesi ve korozyon tespiti.</li>
+          <li>Bakım takvimi ve yedek parça planlamasını otomatik oluşturan yapay zekâ.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TERSANE & BAKIM-ONARIM ANA BÖLÜM -->
+    <section id="tersane">
+      <div class="section-header">
+        <div class="section-kicker">Tersane & Bakım-Onarım</div>
+        <h2 class="section-title">Yazılım destekli akıllı tersane ve uzaktan kontrollü bakım merkezi.</h2>
+        <p class="section-sub">
+          BRSKO, İstanbul ve Marmara’daki gemi, vapur, yolcu motoru, balıkçı teknesi ve özel tekneler
+          için yazılım destekli, sensör tabanlı, uzaktan izlenebilir bir bakım-onarım ekosistemi sunmayı hedefler.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>Uzaktan Kontrol & Analiz</h3>
+          <ul>
+            <li>Gemi ve vapurlardan canlı veri akışı: motor, yakıt, sıcaklık, titreşim.</li>
+            <li>Gerçek zamanlı arıza uyarıları ve erken uyarı sistemi.</li>
+            <li>Yapay zekâ ile “arıza tahmini” ve bakım planı oluşturma.</li>
+            <li>Uzaktan teknik destek – sahaya gitmeden önce problem analizi.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge"><span class="indicator"></span> Uzaktan bakım</span>
+            <span class="badge">AI destekli analiz</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Akıllı Tersane & Sahada Müdahale</h3>
+          <ul>
+            <li>Yüzen tersane platformu: iskele, vinç, bakım alanları.</li>
+            <li>Drone ve ROV destekli yerinde inceleme (su üstü + su altı).</li>
+            <li>Tekne/vapur için modüler bakım–onarım pozisyonları.</li>
+            <li>Bakım tarihçesi, parça değişimi ve raporları tek panelde toplama.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge"><span class="indicator"></span> Yüzen tersane</span>
+            <span class="badge">Marina & bakım alanı</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HİZMETLER -->
+    <section id="hizmetler">
+      <div class="section-header">
+        <div class="section-kicker">Hizmetler</div>
+        <h2 class="section-title">Yapay zekâ altyapısı, marina çözümleri, drone lojistiği ve bakım-onarım.</h2>
+        <p class="section-sub">
+          BRSKO, farklı sektörler için modüler hizmetler sunan bir platform olarak tasarlanır. Her hizmet,
+          yüzen altyapı ve yapay zekâ katmanı ile desteklenir.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Yapay Zekâ & Veri Altyapısı</h3>
+          <p>
+            Yüzen veri merkezleri, AI işlem kümeleri ve dijital ikiz altyapısı ile şehirler ve kurumlar için
+            güçlü bir yapay zekâ altyapısı sağlar.
+          </p>
+          <div class="tag-row">
+            <span class="tag">AI altyapı kiralama</span>
+            <span class="tag">Veri işleme</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Marina & Turizm Modülleri</h3>
+          <p>
+            Akıllı bağlama sistemleri, etkinlik adaları, yürüyüş alanları ve ışık gösterileri ile
+            deniz üstü yaşam ve turizm odaklı platformlar sunulur.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Turizm</span>
+            <span class="tag">Etkinlik adaları</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Gemi Bakım-Onarım Hizmeti</h3>
+          <p>
+            Gemi, vapur, motor ve tekneler için akıllı tersane alanı, uzaktan arıza tespiti,
+            sensör tabanlı analiz ve sahada bakım-onarım desteği sunar.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Akıllı tersane</span>
+            <span class="tag">Uzaktan kontrol</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h3>Drone & Lojistik Hizmetleri</h3>
+        <p>
+          Ada, kıyı, Adalar ve limanlar arasında çalışan otonom drone hatları; kargo, güvenlik ve acil
+          durum hizmetlerini otomatikleştirmeyi hedefler.
+        </p>
+        <ul>
+          <li>Belirlenmiş drone koridorları ile güvenli uçuş.</li>
+          <li>Marina–ada–liman arasında paket ve yedek parça lojistiği.</li>
+          <li>Deniz üstü platformlara hızlı erişim.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAZAR -->
+    <section id="pazar">
+      <div class="section-header">
+        <div class="section-kicker">Pazar & İş Modeli</div>
+        <h2 class="section-title">Önce İstanbul, sonra ABD ve küresel kıyı şehirleri.</h2>
+        <p class="section-sub">
+          BRSKO; akıllı şehir projeleri, liman ve marina işletmeleri, denizcilik şirketleri, AI araştırma
+          merkezleri ve kamu kurumlarıyla çalışmayı hedefler. Gelir modeli; altyapı kiralama, lojistik
+          hizmetler, veri abonelikleri ve turizm & etkinlik gelirleri üzerine kuruludur.
+        </p>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>Hedef Pazarlar</h3>
+          <ul>
+            <li>İstanbul ve Marmara Bölgesi akıllı şehir projeleri.</li>
+            <li>Türkiye liman & marina işletmeleri.</li>
+            <li>Orta vadede ABD ve Avrupa kıyı şehirleri.</li>
+            <li>Yapay zekâ Ar-Ge merkezleri ve teknoloji şirketleri.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Gelir Modeli</h3>
+          <ul>
+            <li>Yüzen AI altyapı ve veri merkezi kiralama.</li>
+            <li>Drone lojistiği ve deniz üstü hizmetler.</li>
+            <li>İklim, deniz trafiği ve sensör verisi aboneliği.</li>
+            <li>Akıllı marina, etkinlik adaları ve turizm gelirleri.</li>
+            <li>Akıllı tersane & bakım-onarım paketleri.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim">
+      <div class="section-header">
+        <div class="section-kicker">İletişim</div>
+        <h2 class="section-title">Pre-seed aşamasında, görüşmelere açık.</h2>
+        <p class="section-sub">
+          BRSKO şu anda konsept ve pre-seed aşamasındadır. Yatırımcılar, kurumlar, belediyeler,
+          teknoloji partnerleri ve denizcilik sektörü paydaşları ile tanışmaya açığız.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <h3>Girişim Hakkında</h3>
+          <p>
+            Bu sayfa, BRSKO İstanbul Yapay Zekâ Adası konseptini özetleyen tanıtım niteliğindedir.
+            Resmi bir yatırım teklifi veya finansal tavsiye içermez. Detaylı sunum, teknik dokümanlar
+            ve yol haritası talep üzerine paylaşılabilir.
+          </p>
+          <p class="contact-note">
+            Not: Proje Türkiye merkezlidir; ancak hedefinde ABD ve küresel pazarlara açılmak da vardır.
+            Regülasyon, güvenlik ve çevresel etkiler; tasarımın temel bileşenleri olarak ele alınmaktadır.
+          </p>
+        </div>
+        <div>
+          <h3>İletişim Bilgileri</h3>
+          <p class="contact-item">
+            <span>E-posta:</span> <a href="mailto:contact@brsko.ai">contact@brsko.ai</a>
+          </p>
+          <p class="contact-item">
+            <span>Instagram:</span> <a href="https://instagram.com/barriss__" target="_blank">@barriss__</a>
+          </p>
+          <p class="contact-item">
+            <span>WhatsApp:</span> <a href="https://wa.me/905437373586" target="_blank">+90 543 737 35 86</a>
+          </p>
+          <p class="contact-item">
+            <span>Telefon:</span> <a href="tel:+905437373586">+90 543 737 35 86</a>
+          </p>
+          <button class="btn btn-primary"
+                  style="margin-top:8px;"
+                  onclick="window.location.href='mailto:contact@brsko.ai?subject=BRSKO%20AI%20Island%20Bilgi%20Talebi'">
+            Yatırımcı Sunumu İste
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© <span id="year"></span> BRSKO İstanbul Yapay Zekâ Adası – Tüm hakları saklıdır.</div>
+    <div>Bu sayfa konsept tanıtımıdır, gerçek WhatsApp mesajı bağlantı tıklanınca gönderilir.</div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP, ARAMA, CHAT -->
+<div class="floating-buttons">
+  <!-- Site içi chat toggle -->
+  <div class="fab chat-toggle" title="Site içi sohbet"
+       onclick="toggleChat()">
+    💬
+  </div>
+  <!-- WhatsApp -->
+  <div class="fab" title="WhatsApp'tan yaz"
+       onclick="window.open('https://wa.me/905437373586?text=Merhaba%20BRSKO%20Yapay%20Zeka%20Adas%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum.','_blank')">
+    🟢
+  </div>
+  <!-- Arama -->
+  <div class="fab call" title="Telefonla ara"
+       onclick="window.location.href='tel:+905437373586'">
+    📞
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <div class="chat-avatar">B</div>
+      <div>
+        <div style="font-size:13px;font-weight:600;">BRSKO Canlı Sohbet</div>
+        <div class="chat-status">Bu sayfada deneme amaçlı sohbet alanı</div>
+      </div>
+    </div>
+    <div class="chat-close" onclick="toggleChat()">×</div>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg-row">
+      <div class="msg-bubble msg-them">
+        Merhaba, BRSKO İstanbul Yapay Zekâ Adası ve akıllı tersane projesi hakkında sorularınızı buraya yazabilirsiniz.
+        Mesajınızı aşağıdaki “WhatsApp’tan Gönder” butonuyla bana dışarıdan iletebilirsiniz.
+      </div>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" class="chat-input" placeholder="Mesajınızı yazın..." />
+      <button class="chat-send-btn" onclick="sendChat()">Gönder</button>
+    </div>
+    <button class="chat-send-btn"
+            onclick="sendToWhatsApp()"
+            style="background:#25D366;color:#022c22;margin-top:4px;width:100%;border-radius:12px;">
+      WhatsApp’tan Gönder
+    </button>
+    <div class="chat-wa-hint">
+      Bu sohbet yalnızca bu sayfada görünür. Mesajınızı gerçek WhatsApp üzerinden iletmek için
+      yukarıdaki butona tıklayın.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Yıl
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Slider
+  let currentSlide = 0;
+  const track = document.getElementById('slideTrack');
+  const dots = [document.getElementById('dot1'), document.getElementById('dot2'), document.getElementById('dot3')];
+
+  function updateSlider() {
+    track.style.transform = 'translateX(' + (-currentSlide * 100) + '%)';
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % 3;
+    updateSlider();
+  }, 4000);
+
+  // Chat widget
+  const chatWidget = document.getElementById('chatWidget');
+  const chatBody = document.getElementById('chatBody');
+  const chatInput = document.getElementById('chatInput');
+
+  function toggleChat() {
+    if (chatWidget.style.display === 'flex') {
+      chatWidget.style.display = 'none';
+    } else {
+      chatWidget.style.display = 'flex';
+      chatInput.focus();
+    }
+  }
+
+  function sendChat() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    const row = document.createElement('div');
+    row.className = 'msg-row me';
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble msg-me';
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    chatBody.appendChild(row);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    chatInput.value = '';
+  }
+
+  chatInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      sendChat();
+    }
+  });
+
+  // Chatte yazılanları WhatsApp'a aktar
+  function sendToWhatsApp() {
+    let messages = [];
+    document.querySelectorAll('.msg-me').forEach(msg => messages.push(msg.textContent));
+
+    if (messages.length === 0) {
+      alert("WhatsApp'a göndermek için önce bu alana bir mesaj yazın.");
+      return;
+    }
+
+    let finalText = encodeURIComponent(messages.join("\n"));
+    let url = "https://wa.me/905437373586?text=" + finalText;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
